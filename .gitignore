@@ -1,0 +1,14 @@
+data/raw/
+data/processed/
+*.h5ad
+*.csv
+*.parquet
+*.pkl
+*.pt
+*.pth
+__pycache__/
+.ipynb_checkpoints/
+.env
+.venv/
+wandb/
+runs/
