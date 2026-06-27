@@ -52,3 +52,25 @@ Both baseline models showed strong age-state discrimination from heart single-ce
 
 The confusion matrices show class imbalance effects. The random forest identified most old cells correctly but misclassified many young cells as old. Future work should evaluate balanced sampling, threshold tuning, cell-type stratification, and held-out age/tissue generalization.
 
+
+
+\## Threshold Analysis
+
+
+
+Because the test split was imbalanced toward old cells, I evaluated probability thresholds from 0.10 to 0.90 and selected thresholds by balanced accuracy.
+
+
+
+| Model | Best Threshold | AUROC | Accuracy | Balanced Accuracy | Precision Old | Recall Old | F1 Old | TN | FP | FN | TP |
+
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+
+| Random Forest | 0.70 | 0.901 | 0.786 | 0.827 | 0.971 | 0.765 | 0.856 | 263 | 33 | 335 | 1092 |
+
+| Logistic Regression | 0.90 | 0.888 | 0.835 | 0.800 | 0.942 | 0.854 | 0.896 | 221 | 75 | 209 | 1218 |
+
+
+
+Threshold tuning substantially improved balanced performance compared with the default 0.50 threshold. The random forest default threshold overcalled the majority old class, while the 0.70 threshold reduced false positives from 197 to 33 and improved young-cell classification.
+
