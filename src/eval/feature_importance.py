@@ -37,7 +37,12 @@ def main():
     report_dir = Path("reports")
     report_dir.mkdir(parents=True, exist_ok=True)
 
-    genes = pd.read_csv(data_dir / "genes.csv")["gene"].to_numpy()
+    genes_df = pd.read_csv(data_dir / "genes.csv")
+
+    if "gene_symbol" in genes_df.columns:
+        genes = genes_df["gene_symbol"].to_numpy()
+    else:
+        genes = genes_df.iloc[:, 0].to_numpy()
 
     for model_path in sorted(model_dir.glob("*.joblib")):
         model_name = model_path.stem

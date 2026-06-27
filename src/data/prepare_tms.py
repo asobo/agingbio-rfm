@@ -76,7 +76,12 @@ def main():
     if not isinstance(X, np.ndarray):
         X = X.toarray()
 
-    gene_names = np.array(adata.var_names)
+    gene_ids = np.array(adata.var_names)
+
+    if "feature_name" in adata.var.columns:
+        gene_symbols = adata.var["feature_name"].astype(str).to_numpy()
+    else:
+        gene_symbols = gene_ids
 
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=args.test_size, random_state=args.seed, stratify=y
@@ -87,7 +92,13 @@ def main():
     np.save(output_dir / "y_train.npy", y_train)
     np.save(output_dir / "y_test.npy", y_test)
 
-    pd.Series(gene_names).to_csv(output_dir / "genes.csv", index=False, header=["gene"])
+    genes_df = pd.DataFrame(
+        {
+            "gene_id": gene_ids,
+            "gene_symbol": gene_symbols,
+        }
+    )
+    genes_df.to_csv(output_dir / "genes.csv", index=False)
 
     metadata = {
         "input": args.input,
