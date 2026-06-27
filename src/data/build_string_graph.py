@@ -65,14 +65,15 @@ def query_string_network(genes: list[str], species: int = 10090) -> pd.DataFrame
                 "string_id_b": parts[1],
                 "gene_a": parts[2],
                 "gene_b": parts[3],
-                "neighborhood": float(parts[4]),
-                "fusion": float(parts[5]),
-                "cooccurrence": float(parts[6]),
-                "coexpression": float(parts[7]),
-                "experimental": float(parts[8]),
-                "database": float(parts[9]),
-                "textmining": float(parts[10]),
-                "combined_score": float(parts[11]),
+                "ncbi_taxon_id": int(parts[4]),
+                "combined_score": float(parts[5]),
+                "neighborhood": float(parts[6]),
+                "fusion": float(parts[7]),
+                "phylogenetic_profile": float(parts[8]),
+                "coexpression": float(parts[9]),
+                "experimental": float(parts[10]),
+                "database": float(parts[11]),
+                "textmining": float(parts[12]),
             }
         )
 
